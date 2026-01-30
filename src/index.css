@@ -1,0 +1,927 @@
+@import "tailwindcss";
+
+/* ============================================
+   SCULPTIQUE LANDING PAGE - GLOBAL STYLES
+   Based on trysculptique.com design system
+   ============================================ */
+
+/* --------------------------------------------
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   Adapted from website mẫu với base 16px (100%)
+   -------------------------------------------- */
+:root {
+	/* === COLOR SCHEME (RGB format for rgba() usage) === */
+	--color-background: 255, 255, 255;
+	--color-foreground: 0, 0, 0;
+	--color-background-contrast: 191, 191, 191;
+	--color-shadow: 18, 18, 18;
+	--color-button: 18, 18, 18;
+	--color-button-text: 255, 255, 255;
+	--color-secondary-button: 255, 255, 255;
+	--color-secondary-button-text: 18, 18, 18;
+	--color-link: 18, 18, 18;
+	--color-badge-foreground: 0, 0, 0;
+	--color-badge-background: 255, 255, 255;
+	--color-badge-border: 0, 0, 0;
+	--gradient-background: #ffffff;
+	--payment-terms-background-color: rgb(255 255 255);
+
+	/* === JDGM (Review system colors - matching website mẫu) === */
+	--jdgm-primary-color: #fa8a8a;
+	--jdgm-secondary-color: rgba(250, 138, 138, 0.1);
+	--jdgm-star-color: #fa8a8a;
+	--jdgm-write-review-text-color: white;
+	--jdgm-write-review-bg-color: #fa8a8a;
+	--jdgm-paginate-color: #fa8a8a;
+	--jdgm-border-radius: 0;
+	--jdgm-reviewer-name-color: #fa8a8a;
+
+	/* === PRIMARY COLORS (Coral/Salmon - matching mẫu #FA8A8A) === */
+	--color-primary: #fa8a8a;
+	--color-primary-rgb: 250, 138, 138;
+	--color-primary-dark: #e87a7a;
+	--color-primary-light: rgba(250, 138, 138, 0.1);
+
+	/* === SECONDARY COLORS === */
+	--color-secondary: #121212;
+	--color-secondary-light: #2d2d44;
+
+	/* === NEUTRALS === */
+	--color-white: #ffffff;
+	--color-black: #000000;
+	--color-gray-50: #f9fafb;
+	--color-gray-100: #f3f4f6;
+	--color-gray-200: #e5e7eb;
+	--color-gray-300: #d1d5db;
+	--color-gray-400: #9ca3af;
+	--color-gray-500: #6b7280;
+	--color-gray-600: #4b5563;
+	--color-gray-700: #374151;
+	--color-gray-800: #1f2937;
+	--color-gray-900: #111827;
+
+	/* === SEMANTIC COLORS === */
+	--color-success: #10b981;
+	--color-success-light: #d1fae5;
+	--color-warning: #fbbf24;
+	--color-warning-light: #fef3c7;
+	--color-error: #ef4444;
+	--color-error-light: #fee2e2;
+	--color-info: #3b82f6;
+	--color-info-light: #dbeafe;
+
+	/* === TYPOGRAPHY (matching website mẫu) === */
+	--font-body-family: Montserrat, sans-serif;
+	--font-heading-family: Trirong, serif;
+	--font-body-style: normal;
+	--font-body-weight: 400;
+	--font-body-weight-bold: 700;
+	--font-heading-style: normal;
+	--font-heading-weight: 400;
+	--font-body-scale: 1;
+	--font-heading-scale: 1;
+
+	/* Alias cho backward compatibility */
+	--font-primary: var(--font-body-family);
+	--font-heading: var(--font-heading-family);
+
+	/* Font Sizes (1rem = 16px với font-size: 100%) */
+	--text-xs: 0.75rem; /* 12px */
+	--text-sm: 0.875rem; /* 14px */
+	--text-base: 1rem; /* 16px */
+	--text-lg: 1.125rem; /* 18px */
+	--text-xl: 1.25rem; /* 20px */
+	--text-2xl: 1.5rem; /* 24px */
+	--text-3xl: 1.875rem; /* 30px */
+	--text-4xl: 2.25rem; /* 36px */
+	--text-5xl: 3rem; /* 48px */
+	--text-6xl: 3.75rem; /* 60px */
+
+	/* Line Heights */
+	--leading-none: 1;
+	--leading-tight: 1.25;
+	--leading-snug: 1.375;
+	--leading-normal: 1.5;
+	--leading-relaxed: 1.625;
+	--leading-loose: 2;
+
+	/* === SPACING (1rem = 16px) === */
+	--spacing-small: 0.6px;
+	--spacing-1: 0.25rem; /* 4px */
+	--spacing-2: 0.5rem; /* 8px */
+	--spacing-3: 0.75rem; /* 12px */
+	--spacing-4: 1rem; /* 16px */
+	--spacing-5: 1.25rem; /* 20px */
+	--spacing-6: 1.5rem; /* 24px */
+	--spacing-8: 2rem; /* 32px */
+	--spacing-10: 2.5rem; /* 40px */
+	--spacing-12: 3rem; /* 48px */
+	--spacing-16: 4rem; /* 64px */
+	--spacing-20: 5rem; /* 80px */
+	--spacing-24: 6rem; /* 96px */
+
+	/* Grid spacing (matching website mẫu) */
+	--grid-desktop-vertical-spacing: 8px;
+	--grid-desktop-horizontal-spacing: 8px;
+	--grid-mobile-vertical-spacing: 4px;
+	--grid-mobile-horizontal-spacing: 4px;
+	--spacing-sections-desktop: 0px;
+	--spacing-sections-mobile: 0px;
+
+	/* === LAYOUT (matching website mẫu) === */
+	/* Website mẫu: 120rem với 1rem=10px = 1200px
+	   Converted: 1200px / 16 = 75rem với 1rem=16px */
+	--page-width: 75rem; /* 1200px */
+	--page-width-margin: 0rem;
+
+	/* === BORDERS & RADIUS (matching website mẫu - flat design) === */
+	--radius-none: 0;
+	--radius-sm: 0.25rem; /* 4px */
+	--radius-md: 0.375rem; /* 6px */
+	--radius-lg: 0.5rem; /* 8px */
+	--radius-xl: 0.75rem; /* 12px */
+	--radius-2xl: 1rem; /* 16px */
+	--radius-3xl: 1.5rem; /* 24px */
+	--radius-full: 9999px;
+
+	/* Component-specific radius (matching website mẫu) */
+	--buttons-radius: 0px;
+	--buttons-radius-outset: 0px;
+	--buttons-border-width: 1px;
+	--buttons-border-opacity: 1;
+	--buttons-shadow-opacity: 0;
+	--buttons-shadow-visible: 0;
+	--buttons-shadow-horizontal-offset: 0px;
+	--buttons-shadow-vertical-offset: 4px;
+	--buttons-shadow-blur-radius: 5px;
+	--buttons-border-offset: 0px;
+
+	--inputs-radius: 0px;
+	--inputs-border-width: 1px;
+	--inputs-border-opacity: 0.55;
+	--inputs-shadow-opacity: 0;
+	--inputs-shadow-horizontal-offset: 0px;
+	--inputs-margin-offset: 0px;
+	--inputs-shadow-vertical-offset: 4px;
+	--inputs-shadow-blur-radius: 5px;
+	--inputs-radius-outset: 0px;
+
+	--variant-pills-radius: 40px;
+	--variant-pills-border-width: 1px;
+	--variant-pills-border-opacity: 0.55;
+	--variant-pills-shadow-opacity: 0;
+	--variant-pills-shadow-horizontal-offset: 0px;
+	--variant-pills-shadow-vertical-offset: 4px;
+	--variant-pills-shadow-blur-radius: 5px;
+
+	--badge-corner-radius: 2.5rem; /* 40px converted */
+
+	/* === MEDIA (opacity & styling) === */
+	--media-padding: 0;
+	--media-border-opacity: 0.05;
+	--media-border-width: 1px;
+	--media-radius: 0px;
+	--media-shadow-opacity: 0;
+	--media-shadow-horizontal-offset: 0px;
+	--media-shadow-vertical-offset: 4px;
+	--media-shadow-blur-radius: 5px;
+	--media-shadow-visible: 0;
+
+	/* === CARDS (product, collection, blog) === */
+	--product-card-image-padding: 0rem;
+	--product-card-corner-radius: 0rem;
+	--product-card-text-alignment: left;
+	--product-card-border-width: 0rem;
+	--product-card-border-opacity: 0.1;
+	--product-card-shadow-opacity: 0;
+	--product-card-shadow-visible: 0;
+	--product-card-shadow-horizontal-offset: 0rem;
+	--product-card-shadow-vertical-offset: 0.4rem;
+	--product-card-shadow-blur-radius: 0.5rem;
+
+	--collection-card-image-padding: 0rem;
+	--collection-card-corner-radius: 0rem;
+	--collection-card-text-alignment: left;
+	--collection-card-border-width: 0rem;
+	--collection-card-border-opacity: 0.1;
+	--collection-card-shadow-opacity: 0;
+	--collection-card-shadow-visible: 0;
+	--collection-card-shadow-horizontal-offset: 0rem;
+	--collection-card-shadow-vertical-offset: 0.4rem;
+	--collection-card-shadow-blur-radius: 0.5rem;
+
+	--blog-card-image-padding: 0rem;
+	--blog-card-corner-radius: 0rem;
+	--blog-card-text-alignment: left;
+	--blog-card-border-width: 0rem;
+	--blog-card-border-opacity: 0.1;
+	--blog-card-shadow-opacity: 0;
+	--blog-card-shadow-visible: 0;
+	--blog-card-shadow-horizontal-offset: 0rem;
+	--blog-card-shadow-vertical-offset: 0.4rem;
+	--blog-card-shadow-blur-radius: 0.5rem;
+
+	/* === TEXT BOXES === */
+	--text-boxes-border-opacity: 0.1;
+	--text-boxes-border-width: 0px;
+	--text-boxes-radius: 0px;
+	--text-boxes-shadow-opacity: 0;
+	--text-boxes-shadow-visible: 0;
+	--text-boxes-shadow-horizontal-offset: 0px;
+	--text-boxes-shadow-vertical-offset: 4px;
+	--text-boxes-shadow-blur-radius: 5px;
+
+	/* === POPUPS & DRAWERS === */
+	--popup-border-width: 1px;
+	--popup-border-opacity: 0.1;
+	--popup-corner-radius: 0px;
+	--popup-shadow-opacity: 0.05;
+	--popup-shadow-horizontal-offset: 0px;
+	--popup-shadow-vertical-offset: 4px;
+	--popup-shadow-blur-radius: 5px;
+
+	--drawer-border-width: 1px;
+	--drawer-border-opacity: 0.1;
+	--drawer-shadow-opacity: 0;
+	--drawer-shadow-horizontal-offset: 0px;
+	--drawer-shadow-vertical-offset: 4px;
+	--drawer-shadow-blur-radius: 5px;
+
+	/* === SHADOWS === */
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--shadow-md:
+		0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--shadow-lg:
+		0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--shadow-xl:
+		0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+	/* === DURATIONS (matching website mẫu) === */
+	--duration-short: 0.1s;
+	--duration-default: 0.2s;
+	--duration-announcement-bar: 0.25s;
+	--duration-medium: 0.3s;
+	--duration-long: 0.5s;
+	--duration-extra-long: 0.6s;
+	--duration-extra-longer: 0.75s;
+	--duration-extended: 3s;
+
+	/* === EASING (matching website mẫu) === */
+	--ease-out-slow: cubic-bezier(0, 0, 0.3, 1);
+
+	/* === TRANSITIONS === */
+	--transition-fast: 150ms ease;
+	--transition-normal: var(--duration-default) ease;
+	--transition-slow: var(--duration-medium) ease;
+
+	/* === ANIMATIONS (matching website mẫu) === */
+	--animation-slide-in: slideIn var(--duration-extra-long)
+		var(--ease-out-slow) forwards;
+	--animation-fade-in: fadeIn var(--duration-extra-long) var(--ease-out-slow);
+
+	/* === Z-INDEX === */
+	--z-dropdown: 100;
+	--z-sticky: 200;
+	--z-fixed: 300;
+	--z-modal-backdrop: 400;
+	--z-modal: 500;
+	--z-tooltip: 600;
+
+	/* === FOCUS STYLES (matching website mẫu) === */
+	--alpha-button-background: 1;
+	--alpha-button-border: 1;
+	--alpha-link: 0.85;
+	--alpha-badge-border: 0.1;
+	--focused-base-outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+	--focused-base-outline-offset: 0.3rem;
+	--focused-base-box-shadow:
+		0 0 0 0.3rem rgb(var(--color-background)),
+		0 0 0.5rem 0.4rem rgba(var(--color-foreground), 0.3);
+}
+
+/* --------------------------------------------
+   2. CSS RESET (Modern Reset - matching website mẫu)
+   -------------------------------------------- */
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+/*
+ * QUAN TRỌNG: Website mẫu dùng font-size: 62.5% (1rem = 10px)
+ * Nhưng để KHÔNG phá vỡ Tailwind CSS classes, ta giữ font-size: 100% (1rem = 16px)
+ * Các giá trị từ website mẫu đã được convert sang base 16px ở trên.
+ *
+ * Nếu muốn chuyển sang 62.5% như website mẫu:
+ * - Uncomment dòng font-size: calc(...) bên dưới
+ * - PHẢI điều chỉnh TẤT CẢ Tailwind classes trong .tsx files
+ *   VD: text-base (1rem) sẽ từ 16px → 10px
+ *       p-4 (1rem padding) sẽ từ 16px → 10px
+ */
+html {
+	box-sizing: border-box;
+	height: 100%;
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+
+	/* CHUẨN: Giữ 100% để tương thích với Tailwind v4 */
+	font-size: 100%; /* 1rem = 16px */
+
+	/* KHÔNG KHUYẾN NGHỊ: Chỉ dùng nếu muốn clone chính xác website mẫu
+	   và sẵn sàng điều chỉnh lại tất cả Tailwind classes */
+	/* font-size: calc(var(--font-body-scale) * 62.5%); */ /* 1rem = 10px */
+}
+
+body {
+	display: grid;
+	min-height: 100%;
+	grid-template-rows: auto 1fr auto;
+	/* Fix: Use 1rem (16px) to align with Tailwind base */
+	font-size: 1rem;
+	max-width: 100vw;
+	overflow-x: hidden;
+	font-family: var(--font-body-family);
+	font-style: var(--font-body-style);
+	font-weight: var(--font-body-weight);
+	line-height: calc(1 + 0.8 / var(--font-body-scale));
+	color: rgb(var(--color-foreground));
+	background-color: rgb(var(--color-background));
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	letter-spacing: var(--spacing-small);
+}
+
+/* Removed: Responsive font-size jump that caused layout issues */
+
+/* Remove list styles */
+ul,
+ol {
+	list-style: none;
+}
+
+/* Remove default link styles */
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Reset button styles */
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+
+/* Reset input styles */
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+/* Images - moved to @layer base so Tailwind utilities can override */
+@layer base {
+	img,
+	picture,
+	video,
+	canvas,
+	svg {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+}
+
+/* Remove built-in form typography styles */
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+/* Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	overflow-wrap: break-word;
+}
+
+/* Create a root stacking context */
+#root {
+	isolation: isolate;
+	min-height: 100vh;
+	max-width: 100vw;
+	overflow-x: hidden;
+}
+
+/* --------------------------------------------
+   3. TYPOGRAPHY BASE (matching website mẫu)
+   Using @layer base to allow Tailwind utilities to override
+   -------------------------------------------- */
+@layer base {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-heading-family);
+		font-style: var(--font-heading-style);
+		font-weight: var(--font-heading-weight);
+		line-height: var(--leading-tight);
+		color: rgb(var(--color-foreground));
+		word-break: break-word;
+	}
+
+	/* Heading sizes - matching website mẫu proportions */
+	h1 {
+		font-size: calc(var(--font-heading-scale) * var(--text-4xl));
+		font-weight: 400;
+	}
+
+	h2 {
+		font-size: calc(var(--font-heading-scale) * var(--text-3xl));
+		font-weight: 400;
+	}
+
+	h3 {
+		font-size: calc(var(--font-heading-scale) * var(--text-2xl));
+		font-weight: 400;
+	}
+
+	h4 {
+		font-size: calc(var(--font-heading-scale) * var(--text-xl));
+		font-weight: 400;
+	}
+
+	h5 {
+		font-size: calc(var(--font-heading-scale) * var(--text-lg));
+		font-weight: 400;
+	}
+
+	h6 {
+		font-size: calc(var(--font-heading-scale) * var(--text-base));
+		font-weight: 400;
+	}
+
+	p {
+		color: rgba(var(--color-foreground), 0.75);
+		line-height: var(--leading-relaxed);
+		margin-top: 0;
+		margin-bottom: 1rem;
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+
+	strong,
+	b {
+		font-weight: var(--font-body-weight-bold);
+	}
+
+	small {
+		font-size: var(--text-sm);
+	}
+
+	/* Input font-size reset (allows Tailwind utilities to override) */
+	input,
+	textarea,
+	select {
+		font-size: var(--text-sm); /* 14px */
+	}
+
+	/* Links */
+	a:not([class]) {
+		color: rgba(var(--color-foreground), var(--alpha-link));
+		text-decoration: underline;
+		text-underline-offset: 0.3rem;
+		text-decoration-thickness: 0.1rem;
+		transition: text-decoration-thickness var(--duration-short) ease;
+	}
+
+	a:not([class]):hover {
+		color: rgb(var(--color-foreground));
+		text-decoration-thickness: 0.2rem;
+	}
+}
+
+/* --------------------------------------------
+   4. FOCUS & ACCESSIBILITY (matching website mẫu)
+   -------------------------------------------- */
+.focus-none {
+	box-shadow: none !important;
+	outline: 0 0 !important;
+}
+
+:focus-visible {
+	outline: var(--focused-base-outline);
+	outline-offset: var(--focused-base-outline-offset);
+	box-shadow: var(--focused-base-box-shadow);
+}
+
+/* Focus cho buttons và inputs */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: var(--focused-base-outline);
+	outline-offset: 0.1rem;
+	box-shadow:
+		0 0 0 0.1rem rgb(var(--color-background)),
+		0 0 0.5rem 0.2rem rgba(var(--color-foreground), 0.2);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Screen reader only */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* --------------------------------------------
+   5. UTILITY CLASSES
+   -------------------------------------------- */
+
+/* Container */
+.container {
+	width: 100%;
+	max-width: 1280px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--spacing-4);
+	padding-right: var(--spacing-4);
+}
+
+@media (min-width: 640px) {
+	.container {
+		padding-left: var(--spacing-6);
+		padding-right: var(--spacing-6);
+	}
+}
+
+@media (min-width: 1024px) {
+	.container {
+		padding-left: var(--spacing-8);
+		padding-right: var(--spacing-8);
+	}
+}
+
+/* Section spacing */
+.section {
+	padding-top: var(--spacing-16);
+	padding-bottom: var(--spacing-16);
+}
+
+@media (min-width: 768px) {
+	.section {
+		padding-top: var(--spacing-20);
+		padding-bottom: var(--spacing-20);
+	}
+}
+
+@media (min-width: 1024px) {
+	.section {
+		padding-top: var(--spacing-24);
+		padding-bottom: var(--spacing-24);
+	}
+}
+
+/* --------------------------------------------
+   6. SCROLLBAR STYLING (Optional)
+   -------------------------------------------- */
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--color-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-gray-300);
+	border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-gray-400);
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* --------------------------------------------
+   7. SELECTION STYLING
+   -------------------------------------------- */
+::selection {
+	background-color: var(--color-primary-light);
+	color: var(--color-secondary);
+}
+
+/* --------------------------------------------
+   8. LOADING STATES
+   -------------------------------------------- */
+.skeleton {
+	background: linear-gradient(
+		90deg,
+		var(--color-gray-200) 25%,
+		var(--color-gray-100) 50%,
+		var(--color-gray-200) 75%
+	);
+	background-size: 200% 100%;
+	animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* --------------------------------------------
+   9. ANIMATIONS (matching website mẫu)
+   -------------------------------------------- */
+
+/* Website mẫu animation keyframes */
+@keyframes slideIn {
+	0% {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fadeIn {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideInLeft {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes slideInRight {
+	from {
+		opacity: 0;
+		transform: translateX(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Logo scroll animation for SlideSection */
+@keyframes logo_scroll {
+	0% {
+		transform: translate(0);
+	}
+	100% {
+		transform: translate(-50%);
+	}
+}
+
+.logos_wrap {
+	animation: logo_scroll 40s linear infinite;
+}
+
+@media screen and (max-width: 900px) {
+	.logos_wrap {
+		animation: logo_scroll 25s linear infinite;
+	}
+}
+
+/* Animation utility classes (matching website mẫu timing) */
+.animate-fade-in {
+	animation: var(--animation-fade-in);
+}
+
+.animate-slide-in {
+	animation: var(--animation-slide-in);
+}
+
+.animate-fade-in-up {
+	animation: fadeInUp var(--duration-extra-long) var(--ease-out-slow);
+}
+
+.animate-slide-in-left {
+	animation: slideInLeft var(--duration-extra-long) var(--ease-out-slow);
+}
+
+.animate-slide-in-right {
+	animation: slideInRight var(--duration-extra-long) var(--ease-out-slow);
+}
+
+.animate-pulse {
+	animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+	animation: spin 1s linear infinite;
+}
+
+/* --------------------------------------------
+   10. TAILWIND v4 THEME EXTENSIONS
+   Custom utilities để match website mẫu
+   -------------------------------------------- */
+@theme {
+	/* Colors matching website mẫu */
+	--color-primary: #fa8a8a;
+	--color-primary-foreground: #ffffff;
+	--color-foreground: rgb(0 0 0);
+	--color-muted-foreground: rgb(0 0 0 / 0.6);
+	--color-accent: rgb(250 138 138 / 0.1);
+	--color-card: rgb(255 255 255);
+	--color-gold: #fbbf24;
+
+	/* Font family */
+	--font-display: Trirong, serif;
+	--font-body: Montserrat, sans-serif;
+	--font-sans: "Open Sans", sans-serif;
+	--font-serif: "Lora", serif;
+	--font-lora: "Lora";
+	--font-nunito: "Nunito";
+	--font-nunito-sans: "Nunito", sans-serif;
+	--font-inter-sans: "Inter", Helvetica, sans-serif;
+	--font-arial: Arial, Helvetica, sans-serif;
+}
+
+/* --------------------------------------------
+   11. COMPONENT UTILITIES (matching website mẫu)
+   -------------------------------------------- */
+
+/* Button base styles matching website mẫu (flat design) */
+@layer base {
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.75rem 1.5rem;
+		font-family: var(--font-body-family);
+		font-weight: var(--font-body-weight-bold);
+		font-size: var(--text-sm);
+		line-height: 1.2;
+		text-align: center;
+		text-decoration: none;
+		border-radius: var(--buttons-radius);
+		border-width: var(--buttons-border-width);
+		border-style: solid;
+		cursor: pointer;
+		transition:
+			background-color var(--duration-default) ease,
+			border-color var(--duration-default) ease,
+			color var(--duration-default) ease;
+	}
+
+	.btn-primary {
+		background-color: rgb(var(--color-button));
+		border-color: rgb(var(--color-button));
+		color: rgb(var(--color-button-text));
+	}
+
+	.btn-primary:hover {
+		background-color: rgba(var(--color-button), 0.85);
+	}
+
+	.btn-secondary {
+		background-color: rgb(var(--color-secondary-button));
+		border-color: rgb(var(--color-foreground));
+		color: rgb(var(--color-secondary-button-text));
+	}
+
+	.btn-secondary:hover {
+		background-color: rgb(var(--color-foreground));
+		color: rgb(var(--color-background));
+	}
+}
+
+/* Main content wrapper */
+main {
+	display: block;
+	unicode-bidi: isolate;
+}
+
+/* Section spacing utilities */
+.section-template {
+	padding-top: var(--spacing-sections-mobile);
+	padding-bottom: var(--spacing-sections-mobile);
+}
+
+@media screen and (min-width: 750px) {
+	.section-template {
+		padding-top: var(--spacing-sections-desktop);
+		padding-bottom: var(--spacing-sections-desktop);
+	}
+}
+
+/* Page width container matching website mẫu */
+.page-width {
+	max-width: var(--page-width);
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+	.page-width {
+		padding-left: 3.125rem; /* 50px */
+		padding-right: 3.125rem;
+	}
+}
+
+/* Grid utilities matching website mẫu */
+.grid {
+	display: grid;
+	gap: var(--grid-mobile-horizontal-spacing);
+}
+
+@media screen and (min-width: 750px) {
+	.grid {
+		gap: var(--grid-desktop-horizontal-spacing);
+	}
+}

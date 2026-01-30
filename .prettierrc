@@ -1,0 +1,21 @@
+{
+	"printWidth": 80,
+	"tabWidth": 4,
+	"useTabs": true,
+	"semi": true,
+	"singleQuote": false,
+	"quoteProps": "as-needed",
+	"trailingComma": "es5",
+	"bracketSpacing": true,
+	"bracketSameLine": false,
+	"arrowParens": "always",
+	"endOfLine": "lf",
+	"insertPragma": false,
+	"requirePragma": false,
+	"plugins": ["prettier-plugin-tailwindcss"],
+	"tailwindStylesheet": "./src/index.css",
+	"tailwindAttributes": ["myClassList"],
+	"tailwindFunctions": ["clsx", "tw"],
+	"tailwindPreserveWhitespace": true,
+	"tailwindPreserveDuplicates": true
+}
